@@ -24,6 +24,16 @@
 .DS_Store
 *.pem
 
+# IDE / AI tools
+.idea/
+.vscode/
+.cursor/
+.claude/
+
+# Playwright
+playwright-report/
+test-results/
+
 # debug
 npm-debug.log*
 yarn-debug.log*
