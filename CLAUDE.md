@@ -20,6 +20,7 @@ Frontend do Nutridelis — app de informacoes nutricionais e equivalencia alimen
 - **Mobile first**: sempre desenvolver para mobile primeiro, depois adaptar para desktop
 - **Componentes UI**: usar shadcn/ui como base, customizar quando necessario
 - **Icones**: lucide-react (ja instalado com shadcn/ui)
+- **Tema**: implementar switch de dark/light mode. Respeitar preferencia do sistema como default, permitir toggle manual pelo usuario
 
 ## Estrategia de Testes (ordem de prioridade)
 
@@ -58,7 +59,9 @@ __tests__/                # Testes de integracao
 - Arquivos de pagina: `page.tsx` (App Router)
 - Layouts: `layout.tsx`
 - Usar Server Components por padrao; Client Components (`"use client"`) apenas quando necessario
-- Preferir fetch nativo do Next.js para chamadas a API
+- Usar **React Query (TanStack Query)** para todas as requisicoes HTTP no client side
+- Exibir **Skeletons** durante o loading das requisicoes (nunca spinners soltos ou tela em branco)
+- Usar **React Context** para compartilhar estado entre componentes. Evitar prop drilling
 
 ## Naming conventions
 
@@ -66,6 +69,15 @@ __tests__/                # Testes de integracao
 - Variaveis: camelCase
 - Arquivos de componente: PascalCase
 - Arquivos utilitarios: camelCase
+
+## Clean Code
+
+- **Limite de linhas por componente**: maximo de **200 linhas**. Se ultrapassar, extrair subcomponentes ou custom hooks
+- **Nomes descritivos**: funcoes, variaveis e componentes devem deixar claro o que fazem sem precisar ler a implementacao
+  - Evitar: `handleClick`, `processData`, `doStuff`, `temp`, `data`, `info`
+  - Preferir: `handleAddToCart`, `formatNutrientValue`, `fetchFoodsByCategory`
+- **Funcoes pequenas**: cada funcao deve ter uma unica responsabilidade. Se precisa de comentario explicando o que faz, o nome esta ruim
+- **Sem numeros magicos**: extrair constantes nomeadas (ex: `const MAX_SEARCH_RESULTS = 20`)
 
 ## Comandos uteis
 
